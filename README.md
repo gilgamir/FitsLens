@@ -11,6 +11,11 @@
 - 🔓 **Sans droits administrateur** : l'installeur s'installe pour l'utilisateur courant et se désinstalle depuis « Applications installées ».
 - 🌈 **Couleurs justes** : débayérisation des brutes de caméra couleur et étirement automatique type STF, pour une vignette lisible même sur une image linéaire très sombre.
 - 🔒 **100 % local** : aucune connexion réseau, vos fichiers FITS sont seulement lus, jamais modifiés.
+- 🆓 **Libre et gratuit** : code source ouvert sous licence MIT.
+
+## Téléchargement
+
+Téléchargez `FitsLens-Setup-<version>.exe` depuis la page [Releases](https://github.com/gilgamir/FitsLens/releases/latest), lancez-le, puis ouvrez un dossier de fichiers FITS en affichage « Grandes icônes ». Windows 10/11 x64 requis.
 
 ## Ce qui est pris en charge
 
@@ -83,3 +88,7 @@ Les fichiers de test représentent tous la même scène : un carré blanc en hau
 - **Impossible de recompiler car la DLL est verrouillée** : l'Explorateur la charge dans des processus `dllhost.exe`. `rebuild_cache.bat` les arrête.
 - **Les couleurs d'une brute sont fausses** : `BAYERPAT` est appliqué dans l'ordre des lignes du fichier, comme le font N.I.N.A., ASIAIR et SharpCap. Un logiciel qui écrit le motif dans l'autre sens donnera des couleurs inversées.
 - **Les vignettes n'apparaissent pas alors que le handler est enregistré** : vérifiez que l'option « Toujours afficher des icônes, jamais des miniatures » est décochée dans les options de l'Explorateur.
+
+## Licence
+
+FitsLens est distribué sous licence [MIT](LICENSE).
