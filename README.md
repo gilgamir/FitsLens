@@ -1,78 +1,78 @@
 # FitsLens
 
-🇫🇷 Français · [🇬🇧 English](README.en.md)
+[🇫🇷 Français](README.fr.md) · 🇬🇧 English
 
-**Voir vos images astro directement dans l'Explorateur Windows.** FitsLens affiche des **vignettes pour les images FITS** (`.fits`, `.fit`, `.fts`), comme pour un JPEG : plus besoin d'ouvrir un logiciel pour retrouver la bonne brute.
+**See your astro images right in Windows File Explorer.** FitsLens shows **thumbnails for FITS images** (`.fits`, `.fit`, `.fts`), just like for a JPEG: no need to open another program to find the right sub.
 
-## Pourquoi FitsLens ?
+## Why FitsLens?
 
-- 🎯 **Une seule fonction, bien faite** : afficher les vignettes FITS. Pas de visionneuse, pas de traitement, pas de menu en plus : FitsLens s'intègre à l'Explorateur et se fait oublier.
-- ⚡ **Rapide** : seules les lignes et colonnes utiles à la vignette sont lues. Une brute de plusieurs dizaines de Mo s'affiche sans charger le fichier entier en mémoire.
-- 🪶 **Ultra léger** : une DLL d'environ 190 Ko, environ 1 000 lignes de C++.
-- 📦 **Zéro dépendance** : ni CFITSIO, ni .NET, ni Python, ni redistribuable Visual C++. Le lecteur FITS est intégré et le runtime C++ est lié statiquement.
-- 🔓 **Sans droits administrateur** : l'installeur s'installe pour l'utilisateur courant et se désinstalle depuis « Applications installées ».
-- 🌈 **Couleurs justes** : débayérisation des brutes de caméra couleur et étirement automatique type STF, pour une vignette lisible même sur une image linéaire très sombre.
-- 🔒 **100 % local** : aucune connexion réseau, vos fichiers FITS sont seulement lus, jamais modifiés.
-- 🆓 **Libre et gratuit** : code source ouvert sous licence MIT.
+- 🎯 **One job, done well**: showing FITS thumbnails. No viewer, no processing, no extra menus: FitsLens plugs into Explorer and stays out of your way.
+- ⚡ **Fast**: only the rows and columns needed for the thumbnail are read. A raw frame of several tens of MB shows up without loading the whole file into memory.
+- 🪶 **Very lightweight**: a DLL of about 190 KB, about 1,000 lines of C++.
+- 📦 **No dependencies**: no CFITSIO, no .NET, no Python, no Visual C++ redistributable. The FITS reader is built in and the C++ runtime is statically linked.
+- 🔓 **No admin rights needed**: the installer installs for the current user and can be uninstalled from "Installed apps".
+- 🌈 **Accurate colors**: debayering of one-shot-color camera raws and an automatic STF-style stretch, so the thumbnail is readable even for a very dark linear image.
+- 🔒 **100% local**: no network connection; your FITS files are only read, never modified.
+- 🆓 **Free and open source**: released under the MIT license.
 
-## Téléchargement
+## Download
 
-Téléchargez `FitsLens-Setup-<version>.exe` depuis la page [Releases](https://github.com/gilgamir/FitsLens/releases/latest), lancez-le, puis ouvrez un dossier de fichiers FITS en affichage « Grandes icônes ». Windows 10/11 x64 requis.
+Download `FitsLens-Setup-<version>.exe` from the [Releases](https://github.com/gilgamir/FitsLens/releases/latest) page, run it, then open a folder of FITS files in "Large icons" view. Requires Windows 10/11 x64.
 
-## Ce qui est pris en charge
+## What is supported
 
-- Images mono : BITPIX 8, 16, 32, 64, -32, -64, avec BZERO/BSCALE ; les NaN sont affichés en noir.
-- Cubes couleur RGB (`NAXIS3 = 3`).
-- Brutes de caméra couleur : débayérisation selon `BAYERPAT` (RGGB, BGGR, GRBG, GBRG) et `XBAYROFF`/`YBAYROFF`.
-- Étirement automatique de type STF (médiane + MAD), par canal pour la couleur.
-- Orientation : origine FITS en bas à gauche, sauf `ROWORDER = 'TOP-DOWN'`.
-- Premier HDU contenant une image, y compris dans une extension `IMAGE`.
-- Rapide sur les gros fichiers : seules les lignes utiles à la vignette sont lues.
+- Mono images: BITPIX 8, 16, 32, 64, -32, -64, with BZERO/BSCALE; NaN values are shown as black.
+- RGB color cubes (`NAXIS3 = 3`).
+- Color camera raws: debayering according to `BAYERPAT` (RGGB, BGGR, GRBG, GBRG) and `XBAYROFF`/`YBAYROFF`.
+- Automatic STF-style stretch (median + MAD), per channel for color images.
+- Orientation: FITS origin at the bottom left, unless `ROWORDER = 'TOP-DOWN'`.
+- First HDU containing an image, including in an `IMAGE` extension.
+- Fast on large files: only the rows needed for the thumbnail are read.
 
-Les fichiers compressés (`.fz`, tuiles compressées) ne sont pas gérés.
+Compressed files (`.fz`, tile-compressed images) are not supported.
 
-## Compilation
+## Building
 
-Il faut Visual Studio 2022 avec la charge de travail C++ (CMake est fourni avec).
+You need Visual Studio 2022 with the C++ workload (CMake is included).
 
 ```bat
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
 
-Le dossier `build\Release` contient alors `fitslens.dll`, `fitslens_cli.exe` et les scripts.
+The `build\Release` folder then contains `fitslens.dll`, `fitslens_cli.exe` and the scripts.
 
-## Installation
+## Manual installation
 
-Copiez `fitslens.dll` et les `.bat` dans un dossier permanent (par ex. `C:\Program Files\FitsLens`). La DLL est enregistrée à cet endroit : ne la déplacez plus ensuite. Puis lancez :
+Copy `fitslens.dll` and the `.bat` files to a permanent folder (e.g. `C:\Program Files\FitsLens`). The DLL is registered at that location, so do not move it afterwards. Then run:
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `register.bat` | active les vignettes pour l'utilisateur courant (pas besoin d'être administrateur) |
-| `register.bat machine` | active les vignettes pour tous les utilisateurs (à lancer en administrateur) |
-| `unregister.bat` / `unregister.bat machine` | désactive les vignettes |
-| `rebuild_cache.bat` | vide le cache des vignettes et redémarre l'Explorateur |
+| `register.bat` | enables thumbnails for the current user (no admin rights needed) |
+| `register.bat machine` | enables thumbnails for all users (run as administrator) |
+| `unregister.bat` / `unregister.bat machine` | disables thumbnails |
+| `rebuild_cache.bat` | clears the thumbnail cache and restarts Explorer |
 
-Ouvrez ensuite un dossier de fichiers FITS en affichage « Grandes icônes ».
+Then open a folder of FITS files in "Large icons" view.
 
-## Installeur à distribuer
+## Building the installer
 
 ```bat
 build_installer.bat
 ```
 
-Ce script compile la DLL puis produit `dist\FitsLens-Setup-<version>.exe` avec Inno Setup 6 (`winget install JRSoftware.InnoSetup`). Pour une nouvelle version, modifiez `project(VERSION ...)` dans `CMakeLists.txt` : l'installeur reprend ce numéro.
+This script builds the DLL, then produces `dist\FitsLens-Setup-<version>.exe` with Inno Setup 6 (`winget install JRSoftware.InnoSetup`). For a new version, change `project(VERSION ...)` in `CMakeLists.txt`: the installer uses that number.
 
-L'installeur :
-- installe pour l'utilisateur courant dans `%LocalAppData%\Programs\FitsLens`, sans droits administrateur ;
-- propose un assistant en français, ou en anglais selon la langue de Windows ;
-- ajoute FitsLens dans « Applications installées », d'où on peut le désinstaller ;
-- met à jour une version déjà installée si on relance un installeur plus récent ;
-- refuse de s'installer ailleurs que sur Windows 10/11 x64. Les PC ARM (Snapdragon) ne sont pas pris en charge.
+The installer:
+- installs for the current user in `%LocalAppData%\Programs\FitsLens`, without admin rights;
+- shows a wizard in French or English depending on the Windows language;
+- adds FitsLens to "Installed apps", from where it can be uninstalled;
+- updates an existing installation when a newer installer is run;
+- only installs on Windows 10/11 x64. ARM PCs (Snapdragon) are not supported.
 
-Pour une installation sans fenêtre, passez `/VERYSILENT` à l'installeur.
+For a silent installation, pass `/VERYSILENT` to the installer.
 
-L'exécutable n'est pas signé : au premier lancement, Windows SmartScreen affiche « Windows a protégé votre ordinateur ». Il faut cliquer sur **Informations complémentaires** puis **Exécuter quand même**.
+The executable is not signed: on first launch, Windows SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.
 
 ## Tests
 
@@ -82,15 +82,15 @@ build\Release\fitslens_cli.exe tests\samples\bayer_rggb_topdown.fits out.png 256
 build\Release\fitslens_cli.exe tests\samples\rgb_i32.fits out.png 256 --dll build\Release\fitslens.dll
 ```
 
-Les fichiers de test représentent tous la même scène : un carré blanc en haut à gauche, une tache rouge en haut à gauche, une verte au centre et une bleue en bas à droite. L'option `--dll` passe par l'objet COM, comme le fait l'Explorateur.
+All test files show the same scene: a white square at the top left, a red spot at the top left, a green one in the center and a blue one at the bottom right. The `--dll` option goes through the COM object, as Explorer does.
 
-## Dépannage
+## Troubleshooting
 
-- **Les anciennes icônes restent affichées** : lancez `rebuild_cache.bat`.
-- **Impossible de recompiler car la DLL est verrouillée** : l'Explorateur la charge dans des processus `dllhost.exe`. `rebuild_cache.bat` les arrête.
-- **Les couleurs d'une brute sont fausses** : `BAYERPAT` est appliqué dans l'ordre des lignes du fichier, comme le font N.I.N.A., ASIAIR et SharpCap. Un logiciel qui écrit le motif dans l'autre sens donnera des couleurs inversées.
-- **Les vignettes n'apparaissent pas alors que le handler est enregistré** : vérifiez que l'option « Toujours afficher des icônes, jamais des miniatures » est décochée dans les options de l'Explorateur.
+- **Old icons are still shown**: run `rebuild_cache.bat`.
+- **Cannot rebuild because the DLL is locked**: Explorer loads it in `dllhost.exe` processes. `rebuild_cache.bat` stops them.
+- **A raw frame has wrong colors**: `BAYERPAT` is applied in the file's row order, as N.I.N.A., ASIAIR and SharpCap do. Software that writes the pattern the other way round will give swapped colors.
+- **Thumbnails do not appear although the handler is registered**: make sure "Always show icons, never thumbnails" is unchecked in Explorer's folder options.
 
-## Licence
+## License
 
-FitsLens est distribué sous licence [MIT](LICENSE).
+FitsLens is released under the [MIT](LICENSE) license.
