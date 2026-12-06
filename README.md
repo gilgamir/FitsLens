@@ -1,5 +1,7 @@
 # FitsLens
 
+🇫🇷 Français · [🇬🇧 English](README.en.md)
+
 **Voir vos images astro directement dans l'Explorateur Windows.** FitsLens affiche des **vignettes pour les images FITS** (`.fits`, `.fit`, `.fts`), comme pour un JPEG : plus besoin d'ouvrir un logiciel pour retrouver la bonne brute.
 
 ## Pourquoi FitsLens ?
