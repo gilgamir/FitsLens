@@ -49,6 +49,8 @@ Filename: "{sys}\regsvr32.exe"; Parameters: "/s /u /n /i:user ""{app}\fitslens.d
 [CustomMessages]
 fr.RegisterFailed=L'enregistrement du gestionnaire de vignettes a échoué (code %1). Les vignettes FITS ne s'afficheront pas.
 en.RegisterFailed=Registering the thumbnail handler failed (code %1). FITS thumbnails will not be shown.
+fr.FinishedRegisterFailed=FitsLens est installé, mais les vignettes FITS ne sont pas activées : l'enregistrement du gestionnaire de vignettes a échoué (code %1).%n%nRelancez l'installation pour réessayer.
+en.FinishedRegisterFailed=FitsLens is installed, but FITS thumbnails are not enabled: registering the thumbnail handler failed (code %1).%n%nRun the installer again to retry.
 
 [Messages]
 fr.FinishedLabel=Les vignettes des fichiers FITS (.fits, .fit, .fts) sont activées.%n%nOuvrez un dossier d'images en affichage « Grandes icônes » pour les voir.
@@ -57,6 +59,16 @@ en.FinishedLabel=Thumbnails for FITS files (.fits, .fit, .fts) are now enabled.%
 [Code]
 // Enregistrement de la DLL après copie, et migration depuis la version 1.0.0
 // publiée sous le nom « FitsThumbs ».
+var
+  // Code d'échec de l'enregistrement (-1 : enregistrement réussi).
+  RegisterError: Integer;
+
+function InitializeSetup(): Boolean;
+begin
+  RegisterError := -1;
+  Result := True;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   OldDir: String;
@@ -69,8 +81,11 @@ begin
     if not Exec(ExpandConstant('{sys}\regsvr32.exe'),
                 '/s /n /i:user "' + ExpandConstant('{app}\fitslens.dll') + '"',
                 '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+    begin
+      RegisterError := ResultCode;
       SuppressibleMsgBox(FmtMessage(CustomMessage('RegisterFailed'), [IntToStr(ResultCode)]),
                          mbError, MB_OK, IDOK);
+    end;
   end;
   if CurStep = ssInstall then
   begin
@@ -82,4 +97,12 @@ begin
       DelTree(OldDir, True, True, True);
     end;
   end;
+end;
+
+// Page de fin : après un échec d'enregistrement, ne pas annoncer « vignettes activées ».
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID = wpFinished) and (RegisterError <> -1) then
+    WizardForm.FinishedLabel.Caption :=
+      FmtMessage(CustomMessage('FinishedRegisterFailed'), [IntToStr(RegisterError)]);
 end;
