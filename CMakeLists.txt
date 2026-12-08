@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(fitslens VERSION 1.0.1 LANGUAGES CXX)
+project(fitslens VERSION 1.0.2 LANGUAGES CXX)
 
 # Le coeur (lecture FITS, rendu) est portable : hors Windows, seuls lui et ses
 # tests sont compilés (CI Linux, sanitizers, fuzzing).
