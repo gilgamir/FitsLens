@@ -14,11 +14,13 @@ jobs:
     name: Windows (DLL, CLI, installeur)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Compilation
         run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+          # Pas de -G : CMake prend la version de Visual Studio installée sur le runner
+          # (windows-latest fournit VS 2026, pas VS 2022).
+          cmake -S . -B build -A x64
           cmake --build build --config Release
 
       - name: Tests du coeur
@@ -44,7 +46,7 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q installer\fitslens.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC a echoue" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: fitslens-windows
           path: |
@@ -57,7 +59,7 @@ jobs:
     name: Linux (ASan + UBSan)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Compilation et tests
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug \
@@ -69,7 +71,7 @@ jobs:
     name: Fuzzing (libFuzzer, 2 min)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Compilation du fuzzer
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=clang++ \
@@ -81,7 +83,7 @@ jobs:
           mkdir -p corpus
           build/core_tests --write-seeds corpus
           build/fuzz_render corpus -dict=tests/fits.dict -max_total_time=120 -timeout=5 -max_len=65536
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: fuzz-crash
